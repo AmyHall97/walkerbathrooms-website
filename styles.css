@@ -379,24 +379,15 @@ strong { font-weight: 700; }
 /* ---------- 404 / redirect ---------- */
 .simple-page { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 60px 20px; }
 .simple-page p { color: var(--muted); }
-/* Mobile only: headline → form → sub-heading → badges */
-@media (max-width: 767px) {
-  :has(> #form) {
-    display: flex;
-    flex-direction: column;
-  }
-  .hero-sub {
-    order: 1;
-  }
-  .hero-sub ~ *:not(#form) {
-    order: 2;
-  }
-  #form,
-  #form .form-card {
-    width: 100%;
-    box-sizing: border-box;
-  }
-  #form .form-card {
-    background: #fff;
-  }
+
+/* Mobile/tablet only: headline → form → sub-heading → badges */
+@media (max-width: 959px) {
+  .hero__inner { display: flex; flex-direction: column; gap: 0; }
+  .hero__copy { display: contents; }
+  .hero__copy .eyebrow { order: 1; }
+  .hero__copy h1 { order: 2; }
+  .hero #form { order: 3; width: 100%; margin: 4px 0 24px; }
+  .hero__sub { order: 4; }
+  .hero__ticks { order: 5; }
+  .hero .badges { order: 6; margin-top: 0; }
 }
