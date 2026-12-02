@@ -379,3 +379,24 @@ strong { font-weight: 700; }
 /* ---------- 404 / redirect ---------- */
 .simple-page { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 60px 20px; }
 .simple-page p { color: var(--muted); }
+/* Mobile only: headline → form → sub-heading → badges */
+@media (max-width: 767px) {
+  :has(> #form) {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-sub {
+    order: 1;
+  }
+  .hero-sub ~ *:not(#form) {
+    order: 2;
+  }
+  #form,
+  #form .form-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #form .form-card {
+    background: #fff;
+  }
+}
