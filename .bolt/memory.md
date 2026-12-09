@@ -4,6 +4,7 @@
 
 - Service-business lead-gen site with a two-step funnel: survey form → booking a 15-minute call.
 - Audience: prospective customers who self-qualify via survey before booking.
+- Business niche: mobility bathroom installations (wet rooms, walk-in showers/baths, safety adaptations), UK market.
 
 ## Brand personality & voice
 
@@ -11,10 +12,12 @@
 
 ## Visual design & UX direction
 
-- Multi-page site; four pages so far: main/landing page, price-guide page, redirect page, and not-found page.
+- Multi-page site: main/landing page, price-guide page, redirect page, and not-found page.
 - Each key page has a designated placeholder container for third-party widget embeds ("price-guide box" on main page, "booking box" on price-guide page).
 - Embeds use full-width iframes (`width:100%`) with no borders; rely on provider script for height/behavior.
 - Intended visitor flow: main page survey → (GoHighLevel redirect) → price-guide page booking calendar.
+- Price-guide cards: keep existing design/colors/fonts; price format is £ sign, comma thousands, en dash with spaces (e.g. £4,495 – £5,995).
+- Card grid layout: 6-column grid so desktop shows 3 cards top row + 2 truly centred below; mobile stacks in a single column.
 
 ## Decisions, constraints & rationale
 
@@ -22,12 +25,15 @@
   - Survey widget ID: `2WMDeFllvBiwPLJzCRnG` (main page).
   - Booking widget ID: `5Cte9gSFY0egkKrK5ZEa` (price-guide page, `allow="payment"`).
 - Embed code pasted verbatim into placeholders; provider script `https://link.msgsndr.com/js/form_embed.js` included on each page.
-- Google Tag Manager snippet (container `GTM-5CMNM3J8`) added to the `<head>` of all pages (loaded async, non-blocking). Only the JS portion was added; the noscript fallback was offered but not requested yet.
+- Google Tag Manager snippet (container `GTM-5CMNM3J8`) added to the `<head>` of all pages (loaded async, non-blocking). Noscript fallback not yet added.
+- Price-guide page final card set (in order): Safety Adaptations £250 – £1,000 (keeps "Most popular" label), Walk-In Shower Conversion £4,495 – £5,995, Walk-In Bath £4,495 – £7,495 (added fifth card), Full Wet Room £7,495 – £9,995, Complete Bespoke Mobility Bathroom £6,995 – £9,495.
+- Per-card "X% of our customers choose this option" placeholder stat lines removed; card CTAs are "Book My Call" buttons linking to `#calendar`.
 - Build is verified after edits; clean build is a release gate.
 
 ## Open questions & assumptions
 
 - GoHighLevel survey redirect must be configured within GoHighLevel to point to the price-guide page (not controllable in-site).
-- Exact service offering and business name not yet confirmed in context.
+- Business name not yet confirmed in context.
 - Whether additional pages or placeholder slots exist beyond the pages handled so far.
 - Whether GTM noscript fallback should be added to `<body>` for no-JS visitors.
+- Guide prices are labelled as such; confirm whether they're firm quotes or subject to survey.
