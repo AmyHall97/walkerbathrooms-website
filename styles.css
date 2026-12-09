@@ -291,7 +291,12 @@ strong { font-weight: 700; }
 /* ---------- Guide price cards (Page 2 only) ---------- */
 .tiers { display: grid; gap: 20px; }
 @media (min-width: 720px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .tiers { grid-template-columns: repeat(4, 1fr); } .tier__price { font-size: 1.35rem; } }
+@media (min-width: 1100px) {
+  .tiers { grid-template-columns: repeat(6, 1fr); }
+  .tiers .tier { grid-column: span 2; }
+  .tiers .tier:nth-child(4) { grid-column: 2 / span 2; }
+  .tier__price { font-size: 1.35rem; }
+}
 .tier {
   position: relative;
   background: var(--white);
@@ -320,14 +325,6 @@ strong { font-weight: 700; }
 .tier__desc { color: var(--muted); font-size: 0.97rem; }
 .tier__price-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin: 4px 0 2px; }
 .tier__price { font-size: 1.55rem; white-space: nowrap; font-weight: 700; color: var(--plum-800); margin: 0 0 10px; line-height: 1.2; }
-.tier__stat {
-  font-size: 0.9rem;
-  background: var(--purple-soft);
-  color: var(--plum-700);
-  border-radius: 8px;
-  padding: 8px 10px;
-  margin-bottom: 12px;
-}
 .tier__list { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 6px; font-size: 0.95rem; }
 .tier__list li { display: flex; gap: 8px; align-items: flex-start; }
 .tier__list svg { width: 18px; height: 18px; flex: none; color: var(--purple); margin-top: 4px; }
