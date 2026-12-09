@@ -366,6 +366,64 @@ strong { font-weight: 700; }
 }
 .callout p { margin: 0; }
 
+/* ---------- VAT exempt banner (shared: home + price guide) ---------- */
+.section--vat { background: var(--plum-900); padding: 40px 0; }
+.vat-banner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: 1160px;
+  margin: 0 auto 8px;
+  padding: 32px 40px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, rgba(217, 102, 168, 0.18), rgba(124, 92, 255, 0.18)) padding-box,
+    var(--plum-900) padding-box,
+    linear-gradient(90deg, #d966a8, #7c5cff) border-box;
+  box-shadow: 0 14px 44px rgba(124, 92, 255, 0.28), 0 4px 18px rgba(217, 102, 168, 0.18);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.vat-banner.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .vat-banner { opacity: 1; transform: none; transition: none; }
+}
+.vat-banner__badge {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 30%, #f9e19a, #d9a83f 72%);
+  color: #4a3407;
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 26px rgba(244, 208, 110, 0.5);
+}
+.vat-banner__text { display: grid; gap: 4px; }
+.vat-banner__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0a0cd;
+}
+.vat-banner__title { margin: 0; font-size: 1.7rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+.vat-banner__sub { margin: 0; color: #cfc7dc; font-size: 1.05rem; }
+@media (max-width: 640px) {
+  .vat-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+    padding: 32px 24px;
+  }
+  .vat-banner__title { font-size: 1.45rem; }
+}
+
 /* ---------- Footer: plain text, no links ---------- */
 .footer { background: var(--plum-900); color: #cfc7dc; padding: 40px 0 32px; text-align: center; font-size: 0.95rem; }
 .footer img { width: 170px; margin: 0 auto 14px; }

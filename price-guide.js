@@ -5,6 +5,23 @@ document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
 
+const vatBanner = document.querySelector('.vat-banner');
+if (vatBanner) {
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    io.observe(vatBanner);
+  } else {
+    vatBanner.classList.add('is-visible');
+  }
+}
+
 const label = document.getElementById('selected-tier');
 
 document.querySelectorAll('[data-tier]').forEach((btn) => {
